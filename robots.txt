@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://teajawoo-maker.github.io/sky-slash/sitemap.xml
+Sitemap: https://teajawoo-maker.github.io/hotel-stay-deals/sitemap.xml
