@@ -14,11 +14,8 @@ English hotel price guides published as static pages on GitHub Pages.
 - Compare dates: Sat 2027-01-16, Sat 2027-01-23, Sat 2027-02-06 (Chinese New Year day).
 - Trip.com links use the required English link format:
   `https://www.trip.com/hotels/detail/?hotelId=<id>&cityId=219&checkIn=<date>&checkOut=<date+1>&adult=2&crn=1&curr=USD&Allianceid=5735213&SID=<SID>&locale=en-US&trip_sub3=D22252190&trip_sub1=hotelstaydeals`
-- **Tracking ID is a representative one, not a site-specific ID yet.** `SID=337645050`
-  (traveldealnotes) is used for all Trip.com links until a dedicated Trip.com SID is issued for
-  this GitHub Pages site. After registration, replace `SID=337645050` across
-  `index.html` and `guides/*.html` (site-wide find and replace) and update this file.
-- No Agoda links are used yet: the site has no Agoda `cid` of its own. When one is issued, the
+- **Dedicated tracking IDs (registered 2026-12-16).** Trip.com site `Hotel Stay Deals (GitHub Pages)` → `SID=338549436` (used on all Trip.com links). Agoda site `Hotel Stay Deals` → `cid=1982056` (registered; no Agoda links in the pages yet). The old placeholder `SID=337645050` has been replaced.
+- Agoda links are not used yet; when added, the
   required English format is
   `https://www.agoda.com/en-us/<hotel-slug>/hotel/osaka-jp.html?cid=<cid>&checkIn=<date>&los=1&adults=2&rooms=1&currencyCode=USD`.
 
