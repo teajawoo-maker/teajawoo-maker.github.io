@@ -265,7 +265,8 @@ table.price-table thead th {
 }
 table.price-table tbody tr:last-child td { border-bottom: 0; }
 table.price-table td.num, table.price-table th.num { text-align: right; white-space: nowrap; }
-table.price-table td.price a { font-weight: 700; text-decoration: none; }
+table.price-table td.price a, table.price-table td.price span { font-weight: 700; }
+table.price-table td.price a { text-decoration: none; }
 table.price-table td.price a:hover { text-decoration: underline; }
 table.price-table .hotel-name { font-weight: 700; color: var(--navy); text-decoration: none; }
 table.price-table .hotel-name:hover { text-decoration: underline; }
