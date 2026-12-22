@@ -34,13 +34,20 @@
 .card .stat { font-size: 27px; font-weight: 800; color: var(--navy); line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.01em; }
 .card .stat small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .card h3.bench-card-title { font-size: 17px; margin: 0 0 8px; }
+.card-grid.bench-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .bench-findings li { margin-bottom: 10px; }
 table.bench-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
-  min-width: 1000px;
+  font-size: 13.5px;
+  table-layout: fixed;
 }
+col.col-dest { width: 15.5%; }
+col.col-date { width: 10.5%; }
+col.col-bf { width: 8%; }
+col.col-cc { width: 6%; }
+col.col-dep { width: 26.5%; }
+col.col-src { width: 12.5%; }
 table.bench-table caption {
   caption-side: top;
   text-align: left;
@@ -50,7 +57,7 @@ table.bench-table caption {
   line-height: 1.5;
 }
 table.bench-table th, table.bench-table td {
-  padding: 10px 9px;
+  padding: 9px 5px;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
@@ -58,20 +65,22 @@ table.bench-table th, table.bench-table td {
 table.bench-table thead th {
   background: #f2f6f8;
   color: var(--navy);
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: normal;
 }
 table.bench-table tbody tr:last-child td { border-bottom: 0; }
-table.bench-table th.num, table.bench-table td.range { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-table.bench-table td.range { font-weight: 700; color: var(--navy); }
-table.bench-table td.dest { min-width: 158px; max-width: 210px; }
-table.bench-table td.dest .city { font-weight: 700; color: var(--navy); }
-table.bench-table .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.4; margin-top: 2px; }
-table.bench-table td.dep { font-size: 12.5px; color: #33424f; min-width: 190px; max-width: 240px; line-height: 1.45; }
-table.bench-table td.ratio { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
-table.bench-table td.src { min-width: 118px; font-size: 13px; }
+table.bench-table th.num, table.bench-table td.range { text-align: right; font-variant-numeric: tabular-nums; }
+table.bench-table td.range .rng { display: block; white-space: nowrap; }
+table.bench-table td.range .rmin { display: block; font-weight: 700; color: var(--navy); }
+table.bench-table td.range .rmax { display: block; font-weight: 600; color: #33424f; }
+table.bench-table td.dest .city { font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+table.bench-table .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
+table.bench-table td.dep { font-size: 12.5px; color: #33424f; line-height: 1.45; overflow-wrap: anywhere; }
+table.bench-table td.ratio { font-size: 13px; font-variant-numeric: tabular-nums; }
+table.bench-table td.src { font-size: 13px; overflow-wrap: anywhere; }
 table.bench-table td.src a { font-weight: 700; }
 .bench-legend { font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
 ul.footnotes { font-size: 13.5px; color: #33424f; margin: 8px 0 30px; }
@@ -79,9 +88,10 @@ ul.footnotes li { margin-bottom: 8px; }
 .cite-text { background: #f2f6f8; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; overflow-wrap: anywhere; }
 .dl-csv { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 14px; border-radius: 9px; font-size: 14.5px; margin: 2px 0 8px; }
 .dl-csv:hover { background: #163f60; }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .table-scroll { border: 0; background: transparent; overflow: visible; border-radius: 0; }
   table.bench-table { display: block; min-width: 0; width: 100%; font-size: 15px; }
+  table.bench-table colgroup { display: none; }
   table.bench-table caption { padding: 0 2px 8px; }
   table.bench-table thead { display: none; }
   table.bench-table tbody { display: block; }
@@ -117,14 +127,21 @@ ul.footnotes li { margin-bottom: 8px; }
   table.bench-table td.dest { display: block; padding-top: 12px; }
   table.bench-table td.dest::before { display: block; margin-bottom: 2px; }
   table.bench-table td.dest .city { font-size: 17px; }
-  table.bench-table th.num, table.bench-table td.range { text-align: left; white-space: normal; }
+  table.bench-table th.num, table.bench-table td.range { text-align: left; }
+  table.bench-table td.range .rng { white-space: normal; }
+  table.bench-table td.range .rmin,
+  table.bench-table td.range .rmax { display: inline; }
+  table.bench-table td.range .rmax { font-weight: 700; color: var(--navy); }
   table.bench-table td.ratio { white-space: normal; }
   table.bench-table td.src a { justify-self: start; }
+}
+@media (max-width: 720px) {
+  .card-grid.bench-cards { grid-template-columns: 1fr; }
 }
 @media print {
   .bench-jump, .dl-csv { display: none; }
   .table-scroll { overflow: visible; }
-  table.bench-table { min-width: 0; font-size: 11px; }
+  table.bench-table { display: table; font-size: 10px; }
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "January 2027 hotel rate benchmark: 46 destinations, three Saturdays, taxes and fees included", "description": "Point-in-time Trip.com all-in hotel totals for 1 room, 2 adults, 1 night on 16 January, 23 January and 6 February 2027. Covers 46 city and neighbourhood panels (25 USD English editions, 21 KRW Korean editions), 230 hotels and 690 hotel-night totals, with breakfast, free-cancellation and deposit data. Rates read 21–22 December 2026 (KST); taxes and fees included.", "url": "https://teajawoo-maker.github.io/hotel-stay-deals/guides/jan-2027-hotel-rate-benchmark.html", "identifier": "https://teajawoo-maker.github.io/hotel-stay-deals/guides/jan-2027-hotel-rate-benchmark.html", "version": "1.0", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": ["en", "ko"], "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "Hotel Stay Deals", "url": "https://teajawoo-maker.github.io/hotel-stay-deals/"}, "publisher": {"@type": "Organization", "name": "Hotel Stay Deals", "url": "https://teajawoo-maker.github.io/hotel-stay-deals/"}, "temporalCoverage": ["2027-01-16", "2027-01-23", "2027-02-06"], "spatialCoverage": [{"@type": "Place", "name": "Vietnam"}, {"@type": "Place", "name": "Thailand"}, {"@type": "Place", "name": "Japan"}, {"@type": "Place", "name": "Hong Kong SAR"}, {"@type": "Place", "name": "Taiwan"}, {"@type": "Place", "name": "South Korea"}, {"@type": "Place", "name": "United Kingdom"}, {"@type": "Place", "name": "United States"}, {"@type": "Place", "name": "Malaysia"}, {"@type": "Place", "name": "Indonesia"}, {"@type": "Place", "name": "Italy"}, {"@type": "Place", "name": "Spain"}, {"@type": "Place", "name": "Qatar"}, {"@type": "Place", "name": "Philippines"}], "keywords": ["hotel prices", "January 2027", "February 2027", "Lunar New Year", "Tet", "Trip.com", "all-in hotel rates", "breakfast included", "free cancellation", "hotel deposit", "travel price benchmark"], "measurementTechnique": "Manual snapshot of the Trip.com price-breakdown total (taxes and fees included) for 1 room, 2 adults, 1 night, check-in on Saturday and check-out on Sunday, for five hotels per city panel on each of three dates.", "variableMeasured": [{"@type": "PropertyValue", "name": "All-in total, range low", "description": "Lowest Trip.com price-breakdown total among the five hotels in the panel for one Saturday night, 1 room, 2 adults, taxes and fees included", "unitText": "USD for English editions; KRW for Korean editions"}, {"@type": "PropertyValue", "name": "All-in total, range high", "description": "Highest Trip.com price-breakdown total among the five hotels in the panel for one Saturday night, 1 room, 2 adults, taxes and fees included", "unitText": "USD for English editions; KRW for Korean editions"}, {"@type": "PropertyValue", "name": "Breakfast included", "description": "Number of the 15 priced hotel-date rates (5 hotels × 3 Saturdays) whose priced rate included breakfast", "unitText": "count of 15"}, {"@type": "PropertyValue", "name": "Free cancellation", "description": "Number of the 15 priced hotel-date rates carrying a free-cancellation tag on Trip.com", "unitText": "count of 15"}, {"@type": "PropertyValue", "name": "Refundable deposit", "description": "Deposit listed at check-in, per room or per night, in local currency as displayed on Trip.com; not included in the all-in total", "unitText": "local currency"}, {"@type": "PropertyValue", "name": "Source article", "description": "Published Hotel Stay Deals article holding the five per-hotel prices, room types and caveats for the panel", "unitText": "URL"}], "distribution": [{"@type": "DataDownload", "name": "January 2027 hotel rate benchmark (CSV, 46 panels)", "encodingFormat": "text/csv", "contentUrl": "https://teajawoo-maker.github.io/hotel-stay-deals/guides/jan-2027-hotel-rate-benchmark.csv"}, {"@type": "DataDownload", "name": "January 2027 hotel rate benchmark (HTML table)", "encodingFormat": "text/html", "contentUrl": "https://teajawoo-maker.github.io/hotel-stay-deals/guides/jan-2027-hotel-rate-benchmark.html"}]}</script>
@@ -161,7 +178,7 @@ ul.footnotes li { margin-bottom: 8px; }
     <p><strong>Each price cell is the cheapest to the most expensive of the five hotels in that panel</strong> &#8212; a point-in-time benchmark range, not an average and not a live quote.</p>
   </div>
 
-  <div class="card-grid">
+  <div class="card-grid bench-cards">
     <div class="card">
       <span class="tag">Coverage</span>
       <div class="stat">46</div>
@@ -207,12 +224,16 @@ ul.footnotes li { margin-bottom: 8px; }
   <p>English-edition panels, read on Trip.com&rsquo;s English, US-dollar listing. Every figure is the total in Trip.com&rsquo;s price breakdown, not the pre-tax rate on a search card. Range = lowest to highest all-in total among the panel&rsquo;s five hotels on that Saturday.</p>
   <div class="table-scroll">
     <table class="bench-table" aria-describedby="usd-benchmark-cap">
+      <colgroup>
+        <col class="col-dest"><col class="col-date"><col class="col-date"><col class="col-date">
+        <col class="col-bf"><col class="col-cc"><col class="col-dep"><col class="col-src">
+      </colgroup>
       <caption id="usd-benchmark-cap">All-in total for 1 room, 2 adults, 1 night, taxes and fees included (USD). Each range is the cheapest to the most expensive of the five hotels in that city panel. Breakfast and free cancellation are counts out of 15 hotel-date rates (5 hotels × 3 Saturdays).</caption>
       <thead><tr>
         <th scope="col">Destination</th>
-        <th scope="col" class="num">Sat 16 Jan 2027</th>
-        <th scope="col" class="num">Sat 23 Jan 2027</th>
-        <th scope="col" class="num">Sat 6 Feb 2027</th>
+        <th scope="col" class="num">16 Jan 2027</th>
+        <th scope="col" class="num">23 Jan 2027</th>
+        <th scope="col" class="num">6 Feb 2027</th>
         <th scope="col" class="ratio">Breakfast</th>
         <th scope="col" class="ratio">Free canc.</th>
         <th scope="col">Deposit summary</th>
@@ -221,9 +242,9 @@ ul.footnotes li { margin-bottom: 8px; }
       <tbody>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Appi Kogen</span><span class="sub">Ski hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$195–$1,296.57</td>
-<td class="range" data-label="23 Jan 2027">$98–$1,327.49</td>
-<td class="range" data-label="6 Feb 2027">$162.83–$1,454.85</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$195</span><span class="rmax">– $1,296.57</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$98</span><span class="rmax">– $1,327.49</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$162.83</span><span class="rmax">– $1,454.85</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">None listed</td>
@@ -231,9 +252,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Atami Onsen</span><span class="sub">Ryokan &amp; onsen hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$130.61–$601.26</td>
-<td class="range" data-label="23 Jan 2027">$122.26–$703.75</td>
-<td class="range" data-label="6 Feb 2027">$132.83–$689.81</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$130.61</span><span class="rmax">– $601.26</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$122.26</span><span class="rmax">– $703.75</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$132.83</span><span class="rmax">– $689.81</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15 (6 half-board)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
@@ -241,9 +262,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Bali — Canggu &amp; Seminyak</span><span class="sub">4-star &amp; 5-star beach resorts · Indonesia</span></td>
-<td class="range" data-label="16 Jan 2027">$52–$273</td>
-<td class="range" data-label="23 Jan 2027">$52–$239</td>
-<td class="range" data-label="6 Feb 2027">$43–$225</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$52</span><span class="rmax">– $273</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$52</span><span class="rmax">– $239</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$43</span><span class="rmax">– $225</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">8/15</td>
 <td class="dep" data-label="Deposit">Eastin · Astera IDR 500,000 (≈$27.18; Eastin cash only); Holiday Inn IDR 1,000,000/room (≈$54.36); Double-Six amount not listed (14-day refund); Courtyard none</td>
@@ -251,9 +272,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Bangkok — Suvarnabhumi Airport</span><span class="sub">Airport layover hotels · Thailand</span></td>
-<td class="range" data-label="16 Jan 2027">$23–$215</td>
-<td class="range" data-label="23 Jan 2027">$21–$221</td>
-<td class="range" data-label="6 Feb 2027">$21–$208</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$23</span><span class="rmax">– $215</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$21</span><span class="rmax">– $221</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$21</span><span class="rmax">– $208</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">Hyatt Regency THB 2,000 (≈$58.43); others not listed</td>
@@ -261,9 +282,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Cam Ranh</span><span class="sub">Beach resorts · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">$82–$204</td>
-<td class="range" data-label="23 Jan 2027">$84–$204</td>
-<td class="range" data-label="6 Feb 2027">$113–$256</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$82</span><span class="rmax">– $204</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$84</span><span class="rmax">– $204</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$113</span><span class="rmax">– $256</span></span></td>
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -271,9 +292,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Da Nang</span><span class="sub">5-star · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">$58–$231</td>
-<td class="range" data-label="23 Jan 2027">$58–$178</td>
-<td class="range" data-label="6 Feb 2027">$58–$156</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$58</span><span class="rmax">– $231</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$58</span><span class="rmax">– $178</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$58</span><span class="rmax">– $156</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">8/15</td>
 <td class="dep" data-label="Deposit">Awaken VND 500,000/night (≈$19.18); Peninsula VND 2,000,000/room (≈$76.74); others none</td>
@@ -281,9 +302,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Doha — Hamad International Airport (DOH)</span><span class="sub">Airport &amp; layover hotels · Qatar</span></td>
-<td class="range" data-label="16 Jan 2027">$50–$398</td>
-<td class="range" data-label="23 Jan 2027">$51–$398</td>
-<td class="range" data-label="6 Feb 2027">$47–$398</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$50</span><span class="rmax">– $398</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$51</span><span class="rmax">– $398</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$47</span><span class="rmax">– $398</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">Al Liwan QAR 200 cash (≈$54.87); Hyatt Regency Oryx QAR 500 card (≈$137.16); others none or not listed</td>
@@ -291,9 +312,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Florence</span><span class="sub">Boutique 4-star · Italy</span></td>
-<td class="range" data-label="16 Jan 2027">$136.82–$367.06</td>
-<td class="range" data-label="23 Jan 2027">$138.10–$332.81</td>
-<td class="range" data-label="6 Feb 2027">$139.39–$324.12</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$136.82</span><span class="rmax">– $367.06</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$138.10</span><span class="rmax">– $332.81</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$139.39</span><span class="rmax">– $324.12</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">0/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -301,9 +322,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Ho Chi Minh City</span><span class="sub">5-star · central Saigon · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">$81–$213</td>
-<td class="range" data-label="23 Jan 2027">$72–$174</td>
-<td class="range" data-label="6 Feb 2027">$72–$130</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$81</span><span class="rmax">– $213</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$72</span><span class="rmax">– $174</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$72</span><span class="rmax">– $130</span></span></td>
 <td class="ratio" data-label="Breakfast">8/15</td>
 <td class="ratio" data-label="Free cancellation">3/15</td>
 <td class="dep" data-label="Deposit">VND 500,000–1,271,962 (4 of 5); Amarou none</td>
@@ -311,9 +332,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hong Kong Airport (HKG) — Chek Lap Kok &amp; Tung Chung</span><span class="sub">Airport hotels · Hong Kong SAR</span></td>
-<td class="range" data-label="16 Jan 2027">$175–$328</td>
-<td class="range" data-label="23 Jan 2027">$113–$231</td>
-<td class="range" data-label="6 Feb 2027">$113–$247</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$175</span><span class="rmax">– $328</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$113</span><span class="rmax">– $231</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$113</span><span class="rmax">– $247</span></span></td>
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">6/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -321,9 +342,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hong Kong — Tsim Sha Tsui &amp; Wan Chai</span><span class="sub">4-star · Hong Kong SAR</span></td>
-<td class="range" data-label="16 Jan 2027">$147–$290</td>
-<td class="range" data-label="23 Jan 2027">$125–$218</td>
-<td class="range" data-label="6 Feb 2027">$141–$224</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$147</span><span class="rmax">– $290</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$125</span><span class="rmax">– $218</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$141</span><span class="rmax">– $224</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">1/15</td>
 <td class="dep" data-label="Deposit">Dorsett HK$200/night; Gloucester HK$500/night; Prudential HK$500/room; Empire · B P none</td>
@@ -331,9 +352,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Honolulu — Waikiki</span><span class="sub">Hotels with a kitchen · United States (Hawaii)</span></td>
-<td class="range" data-label="16 Jan 2027">$185–$476.16</td>
-<td class="range" data-label="23 Jan 2027">$145.22–$338.28</td>
-<td class="range" data-label="6 Feb 2027">$153.69–$334.73</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$185</span><span class="rmax">– $476.16</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$145.22</span><span class="rmax">– $338.28</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$153.69</span><span class="rmax">– $334.73</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">7/15</td>
 <td class="dep" data-label="Deposit">Kuhio Banyan $250; Ilikai Lite $57.80; La Croix $200; Coconut amount not listed; Ilima not listed</td>
@@ -341,9 +362,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Johor Bahru — Legoland Malaysia</span><span class="sub">Family hotels · Malaysia</span></td>
-<td class="range" data-label="16 Jan 2027">$71–$219</td>
-<td class="range" data-label="23 Jan 2027">$72–$257</td>
-<td class="range" data-label="6 Feb 2027">$73–$290</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$71</span><span class="rmax">– $219</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$72</span><span class="rmax">– $257</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$73</span><span class="rmax">– $290</span></span></td>
 <td class="ratio" data-label="Breakfast">3/15</td>
 <td class="ratio" data-label="Free cancellation">14/15</td>
 <td class="dep" data-label="Deposit">Macrolink MYR 150 (≈$35.81); Fraser MYR 200/room (≈$47.75); Legoland MYR 250/night (≈$59.68); Sunway · Elysia none</td>
@@ -351,9 +372,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kinugawa Onsen<sup><a href="#note-kinugawa" aria-label="Data note">†</a></sup></span><span class="sub">Ryokan &amp; onsen hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$93–$420.81<sup><a href="#note-kinugawa" aria-label="Data note">†</a></sup></td>
-<td class="range" data-label="23 Jan 2027">$80.35–$369.61</td>
-<td class="range" data-label="6 Feb 2027">$80.35–$416.73</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$93</span><span class="rmax">– $420.81</span><sup><a href="#note-kinugawa" aria-label="Data note">†</a></sup></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$80.35</span><span class="rmax">– $369.61</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$80.35</span><span class="rmax">– $416.73</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15 (half-board)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None stated at Matsuya; others not listed</td>
@@ -361,9 +382,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Koh Samui — Chaweng &amp; Bo Phut</span><span class="sub">Beach resorts · Thailand</span></td>
-<td class="range" data-label="16 Jan 2027">$102–$261</td>
-<td class="range" data-label="23 Jan 2027">$106–$274</td>
-<td class="range" data-label="6 Feb 2027">$132–$322</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$102</span><span class="rmax">– $261</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$106</span><span class="rmax">– $274</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$132</span><span class="rmax">– $322</span></span></td>
 <td class="ratio" data-label="Breakfast">15/15</td>
 <td class="ratio" data-label="Free cancellation">6/15</td>
 <td class="dep" data-label="Deposit">THB 1,000 (Sarann, Chaweng Garden, Celes); Bandara THB 5,000 (≈$146.08); Pavilion card only, refund within 14 days</td>
@@ -371,9 +392,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kurokawa Onsen<sup><a href="#note-kurokawa" aria-label="Data note">‡</a></sup></span><span class="sub">Ryokan · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$203–$435.23</td>
-<td class="range" data-label="23 Jan 2027">$219–$435.23</td>
-<td class="range" data-label="6 Feb 2027">$288–$518.55</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$203</span><span class="rmax">– $435.23</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$219</span><span class="rmax">– $435.23</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$288</span><span class="rmax">– $518.55</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15 (half-board)</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -381,9 +402,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kyoto — Karasuma</span><span class="sub">Hotels around Karasuma · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$74–$100</td>
-<td class="range" data-label="23 Jan 2027">$106–$173</td>
-<td class="range" data-label="6 Feb 2027">$84–$114</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$74</span><span class="rmax">– $100</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$106</span><span class="rmax">– $173</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$84</span><span class="rmax">– $114</span></span></td>
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -391,9 +412,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kyoto — Station</span><span class="sub">3-star &amp; 4-star · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$69–$132</td>
-<td class="range" data-label="23 Jan 2027">$88–$128</td>
-<td class="range" data-label="6 Feb 2027">$84–$127</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$69</span><span class="rmax">– $132</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$88</span><span class="rmax">– $128</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$84</span><span class="rmax">– $127</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
@@ -401,9 +422,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">London</span><span class="sub">4-star · Covent Garden &amp; Bloomsbury · United Kingdom</span></td>
-<td class="range" data-label="16 Jan 2027">$203–$332</td>
-<td class="range" data-label="23 Jan 2027">$189–$371</td>
-<td class="range" data-label="6 Feb 2027">$193–$331</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$203</span><span class="rmax">– $332</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$189</span><span class="rmax">– $371</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$193</span><span class="rmax">– $331</span></span></td>
 <td class="ratio" data-label="Breakfast">3/15</td>
 <td class="ratio" data-label="Free cancellation">2/15</td>
 <td class="dep" data-label="Deposit">The Imperial £100/night (≈$127.77); Marble Arch £50 (≈$63.89)</td>
@@ -411,9 +432,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Myoko Kogen</span><span class="sub">Ski hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$99–$489.94</td>
-<td class="range" data-label="23 Jan 2027">$94–$486.87</td>
-<td class="range" data-label="6 Feb 2027">$94–$484.76</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$99</span><span class="rmax">– $489.94</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$94</span><span class="rmax">– $486.87</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$94</span><span class="rmax">– $484.76</span></span></td>
 <td class="ratio" data-label="Breakfast">13/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">Alpen Blick · LOTTE ARAI none; other 3 not listed</td>
@@ -421,9 +442,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Osaka</span><span class="sub">5-star · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$122–$265</td>
-<td class="range" data-label="23 Jan 2027">$135–$230</td>
-<td class="range" data-label="6 Feb 2027">$166–$340</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$122</span><span class="rmax">– $265</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$135</span><span class="rmax">– $230</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$166</span><span class="rmax">– $340</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">voco JPY 10,000/night; Centara JPY 10,000; RIHGA not listed; Royal Park · THE GATE none</td>
@@ -431,9 +452,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Osaka</span><span class="sub">Hot spring &amp; public-bath hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$100–$261.73</td>
-<td class="range" data-label="23 Jan 2027">$105–$277.18</td>
-<td class="range" data-label="6 Feb 2027">$108–$323.90</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$100</span><span class="rmax">– $261.73</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$105</span><span class="rmax">– $277.18</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$108</span><span class="rmax">– $323.90</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
@@ -441,9 +462,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Phu Quoc</span><span class="sub">Beach resorts · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">$139–$290</td>
-<td class="range" data-label="23 Jan 2027">$133–$279</td>
-<td class="range" data-label="6 Feb 2027">$184–$361</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$139</span><span class="rmax">– $290</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$133</span><span class="rmax">– $279</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$184</span><span class="rmax">– $361</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">2/15</td>
 <td class="dep" data-label="Deposit">Tuana VND 3,000,000 cash only; M Hotel VND 500,000 card only; others none</td>
@@ -451,9 +472,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Taipei — Main Station &amp; Ximending</span><span class="sub">4-star · Taiwan</span></td>
-<td class="range" data-label="16 Jan 2027">$154–$192</td>
-<td class="range" data-label="23 Jan 2027">$109–$188</td>
-<td class="range" data-label="6 Feb 2027">$92–$165</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$154</span><span class="rmax">– $192</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$109</span><span class="rmax">– $188</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$92</span><span class="rmax">– $165</span></span></td>
 <td class="ratio" data-label="Breakfast">3/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">None (not listed on any of 5 pages)</td>
@@ -461,9 +482,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Tokyo</span><span class="sub">5-star · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">$195–$608</td>
-<td class="range" data-label="23 Jan 2027">$163–$566</td>
-<td class="range" data-label="6 Feb 2027">$183–$525</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$195</span><span class="rmax">– $608</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$163</span><span class="rmax">– $566</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$183</span><span class="rmax">– $525</span></span></td>
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">11/15</td>
 <td class="dep" data-label="Deposit">Imperial amount not listed; Capitol JPY 100,000/night (≈$618.01)</td>
@@ -480,12 +501,16 @@ ul.footnotes li { margin-bottom: 8px; }
   <p>Korean-edition panels, read on Trip.com&rsquo;s Korean, won listing. Prices are shown in Korean won exactly as published; no currency conversion is applied. Hotel names in the Deposit column follow the Korean source articles.</p>
   <div class="table-scroll">
     <table class="bench-table" aria-describedby="krw-benchmark-cap">
+      <colgroup>
+        <col class="col-dest"><col class="col-date"><col class="col-date"><col class="col-date">
+        <col class="col-bf"><col class="col-cc"><col class="col-dep"><col class="col-src">
+      </colgroup>
       <caption id="krw-benchmark-cap">All-in total for 1 room, 2 adults, 1 night, taxes and fees included (KRW). Each range is the cheapest to the most expensive of the five hotels in that city panel. Breakfast and free cancellation are counts out of 15 hotel-date rates (5 hotels × 3 Saturdays).</caption>
       <thead><tr>
         <th scope="col">Destination</th>
-        <th scope="col" class="num">Sat 16 Jan 2027</th>
-        <th scope="col" class="num">Sat 23 Jan 2027</th>
-        <th scope="col" class="num">Sat 6 Feb 2027</th>
+        <th scope="col" class="num">16 Jan 2027</th>
+        <th scope="col" class="num">23 Jan 2027</th>
+        <th scope="col" class="num">6 Feb 2027</th>
         <th scope="col" class="ratio">Breakfast</th>
         <th scope="col" class="ratio">Free canc.</th>
         <th scope="col">Deposit summary</th>
@@ -494,9 +519,9 @@ ul.footnotes li { margin-bottom: 8px; }
       <tbody>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Bangkok</span><span class="sub">5-star · Lumpini &amp; Chao Phraya · Thailand</span></td>
-<td class="range" data-label="16 Jan 2027">₩133,585–₩645,115</td>
-<td class="range" data-label="23 Jan 2027">₩109,256–₩645,115</td>
-<td class="range" data-label="6 Feb 2027">₩155,473–₩840,605</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩133,585</span><span class="rmax">– ₩645,115</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩109,256</span><span class="rmax">– ₩645,115</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩155,473</span><span class="rmax">– ₩840,605</span></span></td>
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">THB 1,000 flat (아에타스); THB 1,000/night (수쿰빗 55 · 룸피니); THB 2,000/night (힐튼); 로즈우드 amount not listed</td>
@@ -504,9 +529,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Barcelona</span><span class="sub">4-star · Spain</span></td>
-<td class="range" data-label="16 Jan 2027">₩198,927–₩393,654</td>
-<td class="range" data-label="23 Jan 2027">₩192,288–₩427,144</td>
-<td class="range" data-label="6 Feb 2027">₩236,513–₩505,287</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩198,927</span><span class="rmax">– ₩393,654</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩192,288</span><span class="rmax">– ₩427,144</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩236,513</span><span class="rmax">– ₩505,287</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">3/15</td>
 <td class="dep" data-label="Deposit">산츠 none; AC EUR 50.00/night (≈₩71,680); 단테 credit card only (amount not listed); H10 two hotels not listed</td>
@@ -514,9 +539,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Boracay — Station 2</span><span class="sub">Resorts · Philippines</span></td>
-<td class="range" data-label="16 Jan 2027">₩146,170–₩334,319</td>
-<td class="range" data-label="23 Jan 2027">₩131,861–₩162,316</td>
-<td class="range" data-label="6 Feb 2027">₩157,443–₩452,743</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩146,170</span><span class="rmax">– ₩334,319</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩131,861</span><span class="rmax">– ₩162,316</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩157,443</span><span class="rmax">– ₩452,743</span></span></td>
 <td class="ratio" data-label="Breakfast">13/15</td>
 <td class="ratio" data-label="Free cancellation">0/15</td>
 <td class="dep" data-label="Deposit">라군 · 가든 PHP 2,000/night (≈₩41,696); 만다린 PHP 5,000 cash (≈₩104,225); 더 디스트릭트 none; 파크 not listed</td>
@@ -524,9 +549,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Chiang Mai</span><span class="sub">5-star · Thailand</span></td>
-<td class="range" data-label="16 Jan 2027">₩142,329–₩394,203</td>
-<td class="range" data-label="23 Jan 2027">₩124,046–₩338,102</td>
-<td class="range" data-label="6 Feb 2027">₩176,678–₩712,643</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩142,329</span><span class="rmax">– ₩394,203</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩124,046</span><span class="rmax">– ₩338,102</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩176,678</span><span class="rmax">– ₩712,643</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -534,9 +559,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Da Nang — Han River</span><span class="sub">4-star &amp; 5-star · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">₩71,239–₩129,836</td>
-<td class="range" data-label="23 Jan 2027">₩64,522–₩120,984</td>
-<td class="range" data-label="6 Feb 2027">₩57,483–₩153,443</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩71,239</span><span class="rmax">– ₩129,836</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩64,522</span><span class="rmax">– ₩120,984</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩57,483</span><span class="rmax">– ₩153,443</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">8/15</td>
 <td class="dep" data-label="Deposit">윙크 다낭 센터 VND 700,000/night (≈₩35,762); 노보텔 VND 1,000,000/night (≈₩51,089)</td>
@@ -544,9 +569,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Fukuoka — Hakata &amp; Tenjin</span><span class="sub">Business hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩172,832–₩403,946</td>
-<td class="range" data-label="23 Jan 2027">₩165,197–₩310,629</td>
-<td class="range" data-label="6 Feb 2027">₩182,295–₩339,656</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩172,832</span><span class="rmax">– ₩403,946</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩165,197</span><span class="rmax">– ₩310,629</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩182,295</span><span class="rmax">– ₩339,656</span></span></td>
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -554,9 +579,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hoi An — Old Town</span><span class="sub">4-star &amp; 5-star · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">₩45,962–₩129,960</td>
-<td class="range" data-label="23 Jan 2027">₩63,149–₩167,795</td>
-<td class="range" data-label="6 Feb 2027">₩65,194–₩139,214</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩45,962</span><span class="rmax">– ₩129,960</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩63,149</span><span class="rmax">– ₩167,795</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩65,194</span><span class="rmax">– ₩139,214</span></span></td>
 <td class="ratio" data-label="Breakfast">15/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
@@ -564,9 +589,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hong Kong</span><span class="sub">5-star · Hong Kong SAR</span></td>
-<td class="range" data-label="16 Jan 2027">₩315,052–₩872,354</td>
-<td class="range" data-label="23 Jan 2027">₩271,258–₩907,248</td>
-<td class="range" data-label="6 Feb 2027">₩310,498–₩959,590</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩315,052</span><span class="rmax">– ₩872,354</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩271,258</span><span class="rmax">– ₩907,248</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩310,498</span><span class="rmax">– ₩959,590</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">6/15</td>
 <td class="dep" data-label="Deposit">Harbour Grand HKD 1,000/night (≈₩171,284); Hyatt Centric HKD 1,000/night; Hotel Icon HKD 500/night (≈₩85,642); W HKD 1,500/night (≈₩256,926); Ritz-Carlton HKD 2,000/night (≈₩342,568)</td>
@@ -574,9 +599,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Honolulu — Waikiki</span><span class="sub">4-star · United States (Hawaii)</span></td>
-<td class="range" data-label="16 Jan 2027">₩447,771–₩1,014,389</td>
-<td class="range" data-label="23 Jan 2027">₩210,971–₩466,175</td>
-<td class="range" data-label="6 Feb 2027">₩220,858–₩575,719</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩447,771</span><span class="rmax">– ₩1,014,389</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩210,971</span><span class="rmax">– ₩466,175</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩220,858</span><span class="rmax">– ₩575,719</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -584,9 +609,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Jeju — Seongsan &amp; Pyoseon</span><span class="sub">4-star &amp; 5-star · South Korea (Jeju)</span></td>
-<td class="range" data-label="16 Jan 2027">₩34,729–₩341,000</td>
-<td class="range" data-label="23 Jan 2027">₩35,307–₩341,000</td>
-<td class="range" data-label="6 Feb 2027">₩40,744–₩451,000</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩34,729</span><span class="rmax">– ₩341,000</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩35,307</span><span class="rmax">– ₩341,000</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩40,744</span><span class="rmax">– ₩451,000</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -594,9 +619,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Jeju — Yeondong &amp; Nohyeong</span><span class="sub">4-star · South Korea (Jeju)</span></td>
-<td class="range" data-label="16 Jan 2027">₩60,000–₩109,521</td>
-<td class="range" data-label="23 Jan 2027">₩58,335–₩112,219</td>
-<td class="range" data-label="6 Feb 2027">₩60,000–₩143,820</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩60,000</span><span class="rmax">– ₩109,521</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩58,335</span><span class="rmax">– ₩112,219</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩60,000</span><span class="rmax">– ₩143,820</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">Withstay · Best Western · Bolton none; Hillstate · Aircity not listed</td>
@@ -604,9 +629,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Jozankei Onsen (Sapporo)</span><span class="sub">Onsen hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩239,634–₩2,597,436</td>
-<td class="range" data-label="23 Jan 2027">₩243,840–₩2,493,183</td>
-<td class="range" data-label="6 Feb 2027">₩286,353–₩2,629,022</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩239,634</span><span class="rmax">– ₩2,597,436</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩243,840</span><span class="rmax">– ₩2,493,183</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩286,353</span><span class="rmax">– ₩2,629,022</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15 (half-board 11/15)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -614,9 +639,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kagoshima</span><span class="sub">4-star &amp; 5-star · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩96,521–₩569,207</td>
-<td class="range" data-label="23 Jan 2027">₩71,970–₩518,604</td>
-<td class="range" data-label="6 Feb 2027">₩82,659–₩1,328,192</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩96,521</span><span class="rmax">– ₩569,207</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩71,970</span><span class="rmax">– ₩518,604</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩82,659</span><span class="rmax">– ₩1,328,192</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (none shown on the 5 listings)</td>
@@ -624,9 +649,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kuala Lumpur — KLCC</span><span class="sub">Hotels near KLCC · Malaysia</span></td>
-<td class="range" data-label="16 Jan 2027">₩84,461–₩137,747</td>
-<td class="range" data-label="23 Jan 2027">₩96,072–₩137,747</td>
-<td class="range" data-label="6 Feb 2027">₩106,545–₩194,419</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩84,461</span><span class="rmax">– ₩137,747</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩96,072</span><span class="rmax">– ₩137,747</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩106,545</span><span class="rmax">– ₩194,419</span></span></td>
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -634,9 +659,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Nha Trang</span><span class="sub">4-star · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">₩31,405–₩97,322</td>
-<td class="range" data-label="23 Jan 2027">₩31,405–₩91,424</td>
-<td class="range" data-label="6 Feb 2027">₩46,725–₩135,661</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩31,405</span><span class="rmax">– ₩97,322</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩31,405</span><span class="rmax">– ₩91,424</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩46,725</span><span class="rmax">– ₩135,661</span></span></td>
 <td class="ratio" data-label="Breakfast">9/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">덴드로 none; 레스참 not listed; 해피 · 그린 월드 VND 500,000 (≈₩25,740, cash only); 포 포인츠 VND 1,000,000 (≈₩51,480)</td>
@@ -644,9 +669,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Nha Trang — city &amp; beach</span><span class="sub">4-star &amp; 5-star · Vietnam</span></td>
-<td class="range" data-label="16 Jan 2027">₩30,978–₩173,097</td>
-<td class="range" data-label="23 Jan 2027">₩24,662–₩178,263</td>
-<td class="range" data-label="6 Feb 2027">₩40,671–₩232,340</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩30,978</span><span class="rmax">– ₩173,097</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩24,662</span><span class="rmax">– ₩178,263</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩40,671</span><span class="rmax">– ₩232,340</span></span></td>
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">하얏트 VND 1,000,000/room (≈₩51,480); 버고 VND 500,000/room (≈₩25,740); 미라클 VND 200,000 (≈₩10,296); 르모어 amount not listed (cash); 더 서머 none</td>
@@ -654,9 +679,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Sapporo</span><span class="sub">New-build &amp; new-style hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩151,248–₩410,748</td>
-<td class="range" data-label="23 Jan 2027">₩178,498–₩423,381</td>
-<td class="range" data-label="6 Feb 2027">₩392,005–₩808,881</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩151,248</span><span class="rmax">– ₩410,748</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩178,498</span><span class="rmax">– ₩423,381</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩392,005</span><span class="rmax">– ₩808,881</span></span></td>
 <td class="ratio" data-label="Breakfast">2/15 (1 hotel, 2 dates)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
@@ -664,9 +689,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Sapporo — Station &amp; Odori</span><span class="sub">3-star business hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩150,887–₩276,477</td>
-<td class="range" data-label="23 Jan 2027">₩153,526–₩338,187</td>
-<td class="range" data-label="6 Feb 2027">₩232,803–₩911,006</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩150,887</span><span class="rmax">– ₩276,477</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩153,526</span><span class="rmax">– ₩338,187</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩232,803</span><span class="rmax">– ₩911,006</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
@@ -674,9 +699,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Sapporo — Susukino &amp; Nakajima Park</span><span class="sub">Capsule, 3–5-star · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩60,708–₩361,892</td>
-<td class="range" data-label="23 Jan 2027">₩58,805–₩341,787</td>
-<td class="range" data-label="6 Feb 2027">₩179,236–₩764,638</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩60,708</span><span class="rmax">– ₩361,892</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩58,805</span><span class="rmax">– ₩341,787</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩179,236</span><span class="rmax">– ₩764,638</span></span></td>
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
@@ -684,9 +709,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Seogwipo &amp; Jungmun</span><span class="sub">5-star · South Korea (Jeju)</span></td>
-<td class="range" data-label="16 Jan 2027">₩122,788–₩181,500</td>
-<td class="range" data-label="23 Jan 2027">₩129,202–₩181,500</td>
-<td class="range" data-label="6 Feb 2027">₩151,200–₩223,300</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩122,788</span><span class="rmax">– ₩181,500</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩129,202</span><span class="rmax">– ₩181,500</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩151,200</span><span class="rmax">– ₩223,300</span></span></td>
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">메리어트관 ₩100,000/night; 랜딩관 amount not listed; 칼호텔 · 히든 클리프 none; 부영 not listed</td>
@@ -694,9 +719,9 @@ ul.footnotes li { margin-bottom: 8px; }
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Yufuin Onsen</span><span class="sub">Ryokan &amp; onsen hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027">₩243,203–₩663,886</td>
-<td class="range" data-label="23 Jan 2027">₩230,053–₩642,417</td>
-<td class="range" data-label="6 Feb 2027">₩259,792–₩698,132</td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">₩243,203</span><span class="rmax">– ₩663,886</span></span></td>
+<td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">₩230,053</span><span class="rmax">– ₩642,417</span></span></td>
+<td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">₩259,792</span><span class="rmax">– ₩698,132</span></span></td>
 <td class="ratio" data-label="Breakfast">3/15 (half-board)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
