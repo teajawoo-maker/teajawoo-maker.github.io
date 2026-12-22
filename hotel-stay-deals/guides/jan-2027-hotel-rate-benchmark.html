@@ -82,6 +82,10 @@ table.bench-table td.dep { font-size: 12.5px; color: #33424f; line-height: 1.45;
 table.bench-table td.ratio { font-size: 13px; font-variant-numeric: tabular-nums; }
 table.bench-table td.src { font-size: 13px; overflow-wrap: anywhere; }
 table.bench-table td.src a { font-weight: 700; }
+table.bench-table td.src .srcwrap { display: block; }
+table.bench-table td.ratio, table.bench-table th.ratio,
+table.bench-table td.dep, table.bench-table th:nth-child(7),
+table.bench-table td.src, table.bench-table th:nth-child(8) { border-left: 1px solid #edf1f4; padding-left: 8px; }
 .bench-legend { font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
 ul.footnotes { font-size: 13.5px; color: #33424f; margin: 8px 0 30px; }
 ul.footnotes li { margin-bottom: 8px; }
@@ -92,7 +96,7 @@ ul.footnotes li { margin-bottom: 8px; }
   .table-scroll { border: 0; background: transparent; overflow: visible; border-radius: 0; }
   table.bench-table { display: block; min-width: 0; width: 100%; font-size: 15px; }
   table.bench-table colgroup { display: none; }
-  table.bench-table caption { padding: 0 2px 8px; }
+  table.bench-table caption { display: block; width: 100%; padding: 0 2px 8px; }
   table.bench-table thead { display: none; }
   table.bench-table tbody { display: block; }
   table.bench-table tr {
@@ -115,6 +119,7 @@ ul.footnotes li { margin-bottom: 8px; }
     max-width: none;
   }
   table.bench-table td:last-child { border-bottom: 0; }
+  table.bench-table td.ratio, table.bench-table td.dep, table.bench-table td.src { border-left: 0; padding-left: 12px; }
   table.bench-table td::before {
     content: attr(data-label);
     font-size: 11.5px;
@@ -133,7 +138,6 @@ ul.footnotes li { margin-bottom: 8px; }
   table.bench-table td.range .rmax { display: inline; }
   table.bench-table td.range .rmax { font-weight: 700; color: var(--navy); }
   table.bench-table td.ratio { white-space: normal; }
-  table.bench-table td.src a { justify-self: start; }
 }
 @media (max-width: 720px) {
   .card-grid.bench-cards { grid-template-columns: 1fr; }
@@ -248,7 +252,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">None listed</td>
-<td class="src" data-label="Source"><a href="https://japanskiresortdeals.blogspot.com/2026/12/appi-kogen-ski-hotels-from-195-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ski Resort Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japanskiresortdeals.blogspot.com/2026/12/appi-kogen-ski-hotels-from-195-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ski Resort Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Atami Onsen</span><span class="sub">Ryokan &amp; onsen hotels · Japan</span></td>
@@ -258,7 +262,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15 (6 half-board)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
-<td class="src" data-label="Source"><a href="https://japanryokanonsen.blogspot.com/2026/12/atami-onsen-16-january-2027-5-ryokan.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ryokan &amp; Onsen</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japanryokanonsen.blogspot.com/2026/12/atami-onsen-16-january-2027-5-ryokan.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ryokan &amp; Onsen</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Bali — Canggu &amp; Seminyak</span><span class="sub">4-star &amp; 5-star beach resorts · Indonesia</span></td>
@@ -268,7 +272,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">8/15</td>
 <td class="dep" data-label="Deposit">Eastin · Astera IDR 500,000 (≈$27.18; Eastin cash only); Holiday Inn IDR 1,000,000/room (≈$54.36); Double-Six amount not listed (14-day refund); Courtyard none</td>
-<td class="src" data-label="Source"><a href="https://searesortdeals.blogspot.com/2026/12/bali-canggu-seminyak-beach-resorts-from.html" target="_blank" rel="noopener">Read article</a><span class="sub">Sea Resort Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://searesortdeals.blogspot.com/2026/12/bali-canggu-seminyak-beach-resorts-from.html" target="_blank" rel="noopener">Read article</a><span class="sub">Sea Resort Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Bangkok — Suvarnabhumi Airport</span><span class="sub">Airport layover hotels · Thailand</span></td>
@@ -278,7 +282,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">Hyatt Regency THB 2,000 (≈$58.43); others not listed</td>
-<td class="src" data-label="Source"><a href="https://airportlayoverhotels.blogspot.com/2026/12/bangkok-suvarnabhumi-layover-5-hotels.html" target="_blank" rel="noopener">Read article</a><span class="sub">Airport Layover Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://airportlayoverhotels.blogspot.com/2026/12/bangkok-suvarnabhumi-layover-5-hotels.html" target="_blank" rel="noopener">Read article</a><span class="sub">Airport Layover Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Cam Ranh</span><span class="sub">Beach resorts · Vietnam</span></td>
@@ -288,7 +292,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://vietnamresortdeals.blogspot.com/2026/12/cam-ranh-beach-resorts-from-82-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Resort Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://vietnamresortdeals.blogspot.com/2026/12/cam-ranh-beach-resorts-from-82-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Resort Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Da Nang</span><span class="sub">5-star · Vietnam</span></td>
@@ -298,7 +302,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">8/15</td>
 <td class="dep" data-label="Deposit">Awaken VND 500,000/night (≈$19.18); Peninsula VND 2,000,000/room (≈$76.74); others none</td>
-<td class="src" data-label="Source"><a href="https://traveldealnotes.blogspot.com/2026/12/da-nang-5-star-hotels-from-58-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Deal Notes</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://traveldealnotes.blogspot.com/2026/12/da-nang-5-star-hotels-from-58-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Deal Notes</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Doha — Hamad International Airport (DOH)</span><span class="sub">Airport &amp; layover hotels · Qatar</span></td>
@@ -308,7 +312,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">Al Liwan QAR 200 cash (≈$54.87); Hyatt Regency Oryx QAR 500 card (≈$137.16); others none or not listed</td>
-<td class="src" data-label="Source"><a href="https://airportlayoverhotels.blogspot.com/2026/12/doha-hamad-doh-layover-hotels-from-50.html" target="_blank" rel="noopener">Read article</a><span class="sub">Airport Layover Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://airportlayoverhotels.blogspot.com/2026/12/doha-hamad-doh-layover-hotels-from-50.html" target="_blank" rel="noopener">Read article</a><span class="sub">Airport Layover Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Florence</span><span class="sub">Boutique 4-star · Italy</span></td>
@@ -318,7 +322,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">0/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://europeboutiquehotels.blogspot.com/2026/12/florence-boutique-hotels-from-137-all.html" target="_blank" rel="noopener">Read article</a><span class="sub">Europe Boutique Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://europeboutiquehotels.blogspot.com/2026/12/florence-boutique-hotels-from-137-all.html" target="_blank" rel="noopener">Read article</a><span class="sub">Europe Boutique Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Ho Chi Minh City</span><span class="sub">5-star · central Saigon · Vietnam</span></td>
@@ -328,7 +332,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">8/15</td>
 <td class="ratio" data-label="Free cancellation">3/15</td>
 <td class="dep" data-label="Deposit">VND 500,000–1,271,962 (4 of 5); Amarou none</td>
-<td class="src" data-label="Source"><a href="https://fivestarhoteldeals.blogspot.com/2026/12/ho-chi-minh-city-5-star-hotels-from-81.html" target="_blank" rel="noopener">Read article</a><span class="sub">Five Star Hotel Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://fivestarhoteldeals.blogspot.com/2026/12/ho-chi-minh-city-5-star-hotels-from-81.html" target="_blank" rel="noopener">Read article</a><span class="sub">Five Star Hotel Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hong Kong Airport (HKG) — Chek Lap Kok &amp; Tung Chung</span><span class="sub">Airport hotels · Hong Kong SAR</span></td>
@@ -338,7 +342,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">6/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://airportlayoverhotels.blogspot.com/2026/12/hong-kong-airport-hkg-hotels-from-175.html" target="_blank" rel="noopener">Read article</a><span class="sub">Airport Layover Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://airportlayoverhotels.blogspot.com/2026/12/hong-kong-airport-hkg-hotels-from-175.html" target="_blank" rel="noopener">Read article</a><span class="sub">Airport Layover Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hong Kong — Tsim Sha Tsui &amp; Wan Chai</span><span class="sub">4-star · Hong Kong SAR</span></td>
@@ -348,7 +352,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">1/15</td>
 <td class="dep" data-label="Deposit">Dorsett HK$200/night; Gloucester HK$500/night; Prudential HK$500/room; Empire · B P none</td>
-<td class="src" data-label="Source"><a href="https://taiwanhongkonghotels.blogspot.com/2026/12/hong-kong-tsim-sha-tsui-wan-chai-4-star.html" target="_blank" rel="noopener">Read article</a><span class="sub">Taiwan &amp; Hong Kong Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://taiwanhongkonghotels.blogspot.com/2026/12/hong-kong-tsim-sha-tsui-wan-chai-4-star.html" target="_blank" rel="noopener">Read article</a><span class="sub">Taiwan &amp; Hong Kong Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Honolulu — Waikiki</span><span class="sub">Hotels with a kitchen · United States (Hawaii)</span></td>
@@ -358,7 +362,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">7/15</td>
 <td class="dep" data-label="Deposit">Kuhio Banyan $250; Ilikai Lite $57.80; La Croix $200; Coconut amount not listed; Ilima not listed</td>
-<td class="src" data-label="Source"><a href="https://usahawaiihotels.blogspot.com/2026/12/waikiki-hotels-with-kitchen-from-185.html" target="_blank" rel="noopener">Read article</a><span class="sub">USA Hawaii Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://usahawaiihotels.blogspot.com/2026/12/waikiki-hotels-with-kitchen-from-185.html" target="_blank" rel="noopener">Read article</a><span class="sub">USA Hawaii Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Johor Bahru — Legoland Malaysia</span><span class="sub">Family hotels · Malaysia</span></td>
@@ -368,17 +372,17 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">3/15</td>
 <td class="ratio" data-label="Free cancellation">14/15</td>
 <td class="dep" data-label="Deposit">Macrolink MYR 150 (≈$35.81); Fraser MYR 200/room (≈$47.75); Legoland MYR 250/night (≈$59.68); Sunway · Elysia none</td>
-<td class="src" data-label="Source"><a href="https://familythemeparkhotels.blogspot.com/2026/12/legoland-malaysia-with-kids-5-family.html" target="_blank" rel="noopener">Read article</a><span class="sub">Family Theme Park Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://familythemeparkhotels.blogspot.com/2026/12/legoland-malaysia-with-kids-5-family.html" target="_blank" rel="noopener">Read article</a><span class="sub">Family Theme Park Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kinugawa Onsen<sup><a href="#note-kinugawa" aria-label="Data note">†</a></sup></span><span class="sub">Ryokan &amp; onsen hotels · Japan</span></td>
-<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$93</span><span class="rmax">– $420.81</span><sup><a href="#note-kinugawa" aria-label="Data note">†</a></sup></span></td>
+<td class="range" data-label="16 Jan 2027"><span class="rng"><span class="rmin">$93</span><span class="rmax">– $420.81<sup><a href="#note-kinugawa" aria-label="Data note">†</a></sup></span></span></td>
 <td class="range" data-label="23 Jan 2027"><span class="rng"><span class="rmin">$80.35</span><span class="rmax">– $369.61</span></span></td>
 <td class="range" data-label="6 Feb 2027"><span class="rng"><span class="rmin">$80.35</span><span class="rmax">– $416.73</span></span></td>
 <td class="ratio" data-label="Breakfast">6/15 (half-board)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None stated at Matsuya; others not listed</td>
-<td class="src" data-label="Source"><a href="https://japanryokanonsen.blogspot.com/2026/12/kinugawa-onsen-ryokans-from-93-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ryokan &amp; Onsen</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japanryokanonsen.blogspot.com/2026/12/kinugawa-onsen-ryokans-from-93-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ryokan &amp; Onsen</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Koh Samui — Chaweng &amp; Bo Phut</span><span class="sub">Beach resorts · Thailand</span></td>
@@ -388,7 +392,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">15/15</td>
 <td class="ratio" data-label="Free cancellation">6/15</td>
 <td class="dep" data-label="Deposit">THB 1,000 (Sarann, Chaweng Garden, Celes); Bandara THB 5,000 (≈$146.08); Pavilion card only, refund within 14 days</td>
-<td class="src" data-label="Source"><a href="https://searesortdeals.blogspot.com/2026/12/koh-samui-beach-resorts-from-102-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Sea Resort Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://searesortdeals.blogspot.com/2026/12/koh-samui-beach-resorts-from-102-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Sea Resort Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kurokawa Onsen<sup><a href="#note-kurokawa" aria-label="Data note">‡</a></sup></span><span class="sub">Ryokan · Japan</span></td>
@@ -398,7 +402,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">6/15 (half-board)</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://japanryokanonsen.blogspot.com/2026/12/kurokawa-onsen-ryokans-from-203-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ryokan &amp; Onsen</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japanryokanonsen.blogspot.com/2026/12/kurokawa-onsen-ryokans-from-203-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ryokan &amp; Onsen</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kyoto — Karasuma</span><span class="sub">Hotels around Karasuma · Japan</span></td>
@@ -408,7 +412,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://japancityhoteldeals.blogspot.com/2026/12/kyoto-karasuma-hotels-from-74-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan City Hotel Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japancityhoteldeals.blogspot.com/2026/12/kyoto-karasuma-hotels-from-74-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan City Hotel Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kyoto — Station</span><span class="sub">3-star &amp; 4-star · Japan</span></td>
@@ -418,7 +422,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
-<td class="src" data-label="Source"><a href="https://traveldealnotes.blogspot.com/2026/12/kyoto-station-hotels-from-69-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Deal Notes</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://traveldealnotes.blogspot.com/2026/12/kyoto-station-hotels-from-69-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Deal Notes</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">London</span><span class="sub">4-star · Covent Garden &amp; Bloomsbury · United Kingdom</span></td>
@@ -428,7 +432,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">3/15</td>
 <td class="ratio" data-label="Free cancellation">2/15</td>
 <td class="dep" data-label="Deposit">The Imperial £100/night (≈$127.77); Marble Arch £50 (≈$63.89)</td>
-<td class="src" data-label="Source"><a href="https://europeboutiquehotels.blogspot.com/2026/12/london-4-star-hotels-from-203-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Europe Boutique Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://europeboutiquehotels.blogspot.com/2026/12/london-4-star-hotels-from-203-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Europe Boutique Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Myoko Kogen</span><span class="sub">Ski hotels · Japan</span></td>
@@ -438,7 +442,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">13/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">Alpen Blick · LOTTE ARAI none; other 3 not listed</td>
-<td class="src" data-label="Source"><a href="https://japanskiresortdeals.blogspot.com/2026/12/myoko-kogen-ski-hotels-from-99-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ski Resort Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japanskiresortdeals.blogspot.com/2026/12/myoko-kogen-ski-hotels-from-99-all-in.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan Ski Resort Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Osaka</span><span class="sub">5-star · Japan</span></td>
@@ -448,7 +452,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">voco JPY 10,000/night; Centara JPY 10,000; RIHGA not listed; Royal Park · THE GATE none</td>
-<td class="src" data-label="Source"><a href="https://fivestarhoteldeals.blogspot.com/2026/12/osaka-5-star-hotels-from-122-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Five Star Hotel Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://fivestarhoteldeals.blogspot.com/2026/12/osaka-5-star-hotels-from-122-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Five Star Hotel Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Osaka</span><span class="sub">Hot spring &amp; public-bath hotels · Japan</span></td>
@@ -458,7 +462,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
-<td class="src" data-label="Source"><a href="https://japancityhoteldeals.blogspot.com/2026/12/osaka-hot-spring-public-bath-hotels.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan City Hotel Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://japancityhoteldeals.blogspot.com/2026/12/osaka-hot-spring-public-bath-hotels.html" target="_blank" rel="noopener">Read article</a><span class="sub">Japan City Hotel Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Phu Quoc</span><span class="sub">Beach resorts · Vietnam</span></td>
@@ -468,7 +472,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">2/15</td>
 <td class="dep" data-label="Deposit">Tuana VND 3,000,000 cash only; M Hotel VND 500,000 card only; others none</td>
-<td class="src" data-label="Source"><a href="https://searesortdeals.blogspot.com/2026/12/phu-quoc-beach-resorts-from-139-on-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Sea Resort Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://searesortdeals.blogspot.com/2026/12/phu-quoc-beach-resorts-from-139-on-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Sea Resort Deals</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Taipei — Main Station &amp; Ximending</span><span class="sub">4-star · Taiwan</span></td>
@@ -478,7 +482,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">3/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">None (not listed on any of 5 pages)</td>
-<td class="src" data-label="Source"><a href="https://taiwanhongkonghotels.blogspot.com/2026/12/taipei-main-station-ximending-4-star.html" target="_blank" rel="noopener">Read article</a><span class="sub">Taiwan &amp; Hong Kong Hotels</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://taiwanhongkonghotels.blogspot.com/2026/12/taipei-main-station-ximending-4-star.html" target="_blank" rel="noopener">Read article</a><span class="sub">Taiwan &amp; Hong Kong Hotels</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Tokyo</span><span class="sub">5-star · Japan</span></td>
@@ -488,7 +492,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">11/15</td>
 <td class="dep" data-label="Deposit">Imperial amount not listed; Capitol JPY 100,000/night (≈$618.01)</td>
-<td class="src" data-label="Source"><a href="https://fivestarhoteldeals.blogspot.com/2026/12/tokyo-5-star-hotels-from-195-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Five Star Hotel Deals</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://fivestarhoteldeals.blogspot.com/2026/12/tokyo-5-star-hotels-from-195-all-in-16.html" target="_blank" rel="noopener">Read article</a><span class="sub">Five Star Hotel Deals</span></span></td>
 </tr>
       </tbody>
     </table>
@@ -525,7 +529,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">THB 1,000 flat (아에타스); THB 1,000/night (수쿰빗 55 · 룸피니); THB 2,000/night (힐튼); 로즈우드 amount not listed</td>
-<td class="src" data-label="Source"><a href="https://travelstaynote.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Stay Note</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://travelstaynote.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Stay Note</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Barcelona</span><span class="sub">4-star · Spain</span></td>
@@ -535,7 +539,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">3/15</td>
 <td class="dep" data-label="Deposit">산츠 none; AC EUR 50.00/night (≈₩71,680); 단테 credit card only (amount not listed); H10 two hotels not listed</td>
-<td class="src" data-label="Source"><a href="https://parisstaypick.tistory.com/4" target="_blank" rel="noopener">Read article</a><span class="sub">Paris Stay Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://parisstaypick.tistory.com/4" target="_blank" rel="noopener">Read article</a><span class="sub">Paris Stay Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Boracay — Station 2</span><span class="sub">Resorts · Philippines</span></td>
@@ -545,7 +549,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">13/15</td>
 <td class="ratio" data-label="Free cancellation">0/15</td>
 <td class="dep" data-label="Deposit">라군 · 가든 PHP 2,000/night (≈₩41,696); 만다린 PHP 5,000 cash (≈₩104,225); 더 디스트릭트 none; 파크 not listed</td>
-<td class="src" data-label="Source"><a href="https://cebuboracaypick.tistory.com/4" target="_blank" rel="noopener">Read article</a><span class="sub">Cebu &amp; Boracay Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://cebuboracaypick.tistory.com/4" target="_blank" rel="noopener">Read article</a><span class="sub">Cebu &amp; Boracay Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Chiang Mai</span><span class="sub">5-star · Thailand</span></td>
@@ -555,7 +559,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://chiangmaihotelpick.tistory.com/3" target="_blank" rel="noopener">Read article</a><span class="sub">Chiang Mai Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://chiangmaihotelpick.tistory.com/3" target="_blank" rel="noopener">Read article</a><span class="sub">Chiang Mai Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Da Nang — Han River</span><span class="sub">4-star &amp; 5-star · Vietnam</span></td>
@@ -565,7 +569,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">8/15</td>
 <td class="dep" data-label="Deposit">윙크 다낭 센터 VND 700,000/night (≈₩35,762); 노보텔 VND 1,000,000/night (≈₩51,089)</td>
-<td class="src" data-label="Source"><a href="https://vietnamstaydeal.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Stay Deal</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://vietnamstaydeal.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Stay Deal</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Fukuoka — Hakata &amp; Tenjin</span><span class="sub">Business hotels · Japan</span></td>
@@ -575,7 +579,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://fukuokahotelpick.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Fukuoka Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://fukuokahotelpick.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Fukuoka Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hoi An — Old Town</span><span class="sub">4-star &amp; 5-star · Vietnam</span></td>
@@ -585,7 +589,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">15/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
-<td class="src" data-label="Source"><a href="https://vietnamstaydeal.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Stay Deal</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://vietnamstaydeal.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Stay Deal</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Hong Kong</span><span class="sub">5-star · Hong Kong SAR</span></td>
@@ -595,7 +599,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">6/15</td>
 <td class="dep" data-label="Deposit">Harbour Grand HKD 1,000/night (≈₩171,284); Hyatt Centric HKD 1,000/night; Hotel Icon HKD 500/night (≈₩85,642); W HKD 1,500/night (≈₩256,926); Ritz-Carlton HKD 2,000/night (≈₩342,568)</td>
-<td class="src" data-label="Source"><a href="https://travelstaynote.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Stay Note</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://travelstaynote.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Stay Note</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Honolulu — Waikiki</span><span class="sub">4-star · United States (Hawaii)</span></td>
@@ -605,7 +609,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">9/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://hawaiiguamstay.tistory.com/3" target="_blank" rel="noopener">Read article</a><span class="sub">Hawaii Guam Stay</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://hawaiiguamstay.tistory.com/3" target="_blank" rel="noopener">Read article</a><span class="sub">Hawaii Guam Stay</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Jeju — Seongsan &amp; Pyoseon</span><span class="sub">4-star &amp; 5-star · South Korea (Jeju)</span></td>
@@ -615,7 +619,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://jejuallstay.tistory.com/13" target="_blank" rel="noopener">Read article</a><span class="sub">Jeju All Stay</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://jejuallstay.tistory.com/13" target="_blank" rel="noopener">Read article</a><span class="sub">Jeju All Stay</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Jeju — Yeondong &amp; Nohyeong</span><span class="sub">4-star · South Korea (Jeju)</span></td>
@@ -625,7 +629,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">Withstay · Best Western · Bolton none; Hillstate · Aircity not listed</td>
-<td class="src" data-label="Source"><a href="https://jejuallstay.tistory.com/14" target="_blank" rel="noopener">Read article</a><span class="sub">Jeju All Stay</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://jejuallstay.tistory.com/14" target="_blank" rel="noopener">Read article</a><span class="sub">Jeju All Stay</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Jozankei Onsen (Sapporo)</span><span class="sub">Onsen hotels · Japan</span></td>
@@ -635,7 +639,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15 (half-board 11/15)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://sapporohotelpick.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://sapporohotelpick.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kagoshima</span><span class="sub">4-star &amp; 5-star · Japan</span></td>
@@ -645,7 +649,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (none shown on the 5 listings)</td>
-<td class="src" data-label="Source"><a href="https://fukuokahotelpick.tistory.com/10" target="_blank" rel="noopener">Read article</a><span class="sub">Fukuoka Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://fukuokahotelpick.tistory.com/10" target="_blank" rel="noopener">Read article</a><span class="sub">Fukuoka Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Kuala Lumpur — KLCC</span><span class="sub">Hotels near KLCC · Malaysia</span></td>
@@ -655,7 +659,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">N/A</td>
 <td class="ratio" data-label="Free cancellation">N/A</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://travelstaynote.tistory.com/13" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Stay Note</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://travelstaynote.tistory.com/13" target="_blank" rel="noopener">Read article</a><span class="sub">Travel Stay Note</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Nha Trang</span><span class="sub">4-star · Vietnam</span></td>
@@ -665,7 +669,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">9/15</td>
 <td class="ratio" data-label="Free cancellation">12/15</td>
 <td class="dep" data-label="Deposit">덴드로 none; 레스참 not listed; 해피 · 그린 월드 VND 500,000 (≈₩25,740, cash only); 포 포인츠 VND 1,000,000 (≈₩51,480)</td>
-<td class="src" data-label="Source"><a href="https://nhatrangstaypick.tistory.com/3" target="_blank" rel="noopener">Read article</a><span class="sub">Nha Trang Stay Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://nhatrangstaypick.tistory.com/3" target="_blank" rel="noopener">Read article</a><span class="sub">Nha Trang Stay Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Nha Trang — city &amp; beach</span><span class="sub">4-star &amp; 5-star · Vietnam</span></td>
@@ -675,7 +679,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">12/15</td>
 <td class="ratio" data-label="Free cancellation">10/15</td>
 <td class="dep" data-label="Deposit">하얏트 VND 1,000,000/room (≈₩51,480); 버고 VND 500,000/room (≈₩25,740); 미라클 VND 200,000 (≈₩10,296); 르모어 amount not listed (cash); 더 서머 none</td>
-<td class="src" data-label="Source"><a href="https://vietnamstaydeal.tistory.com/10" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Stay Deal</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://vietnamstaydeal.tistory.com/10" target="_blank" rel="noopener">Read article</a><span class="sub">Vietnam Stay Deal</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Sapporo</span><span class="sub">New-build &amp; new-style hotels · Japan</span></td>
@@ -685,7 +689,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">2/15 (1 hotel, 2 dates)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
-<td class="src" data-label="Source"><a href="https://sapporohotelpick.tistory.com/10" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://sapporohotelpick.tistory.com/10" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Sapporo — Station &amp; Odori</span><span class="sub">3-star business hotels · Japan</span></td>
@@ -695,7 +699,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">6/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">None (5 of 5)</td>
-<td class="src" data-label="Source"><a href="https://sapporohotelpick.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://sapporohotelpick.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Sapporo — Susukino &amp; Nakajima Park</span><span class="sub">Capsule, 3–5-star · Japan</span></td>
@@ -705,7 +709,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">1/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://sapporohotelpick.tistory.com/9" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://sapporohotelpick.tistory.com/9" target="_blank" rel="noopener">Read article</a><span class="sub">Sapporo Hotel Pick</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Seogwipo &amp; Jungmun</span><span class="sub">5-star · South Korea (Jeju)</span></td>
@@ -715,7 +719,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">0/15</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">메리어트관 ₩100,000/night; 랜딩관 amount not listed; 칼호텔 · 히든 클리프 none; 부영 not listed</td>
-<td class="src" data-label="Source"><a href="https://jejuallstay.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Jeju All Stay</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://jejuallstay.tistory.com/12" target="_blank" rel="noopener">Read article</a><span class="sub">Jeju All Stay</span></span></td>
 </tr>
 <tr>
 <td class="dest" data-label="Destination"><span class="city">Yufuin Onsen</span><span class="sub">Ryokan &amp; onsen hotels · Japan</span></td>
@@ -725,7 +729,7 @@ ul.footnotes li { margin-bottom: 8px; }
 <td class="ratio" data-label="Breakfast">3/15 (half-board)</td>
 <td class="ratio" data-label="Free cancellation">15/15</td>
 <td class="dep" data-label="Deposit">N/A</td>
-<td class="src" data-label="Source"><a href="https://fukuokahotelpick.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Fukuoka Hotel Pick</span></td>
+<td class="src" data-label="Source"><span class="srcwrap"><a href="https://fukuokahotelpick.tistory.com/11" target="_blank" rel="noopener">Read article</a><span class="sub">Fukuoka Hotel Pick</span></span></td>
 </tr>
       </tbody>
     </table>
