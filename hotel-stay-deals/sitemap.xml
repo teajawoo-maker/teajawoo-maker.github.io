@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://teajawoo-maker.github.io/hotel-stay-deals/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://teajawoo-maker.github.io/hotel-stay-deals/guides/jan-2027-hotel-rate-benchmark.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://teajawoo-maker.github.io/hotel-stay-deals/guides/osaka-budget-hotels-16-january-2027.html</loc>
