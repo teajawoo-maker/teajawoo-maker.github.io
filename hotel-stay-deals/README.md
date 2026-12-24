@@ -5,6 +5,10 @@ English hotel price guides published as static pages on GitHub Pages.
 - Live URL: https://teajawoo-maker.github.io/hotel-stay-deals/
 - Guide 1: https://teajawoo-maker.github.io/hotel-stay-deals/guides/osaka-budget-hotels-16-january-2027.html
 - Guide 2: https://teajawoo-maker.github.io/hotel-stay-deals/guides/osaka-5-star-hotels-16-january-2027.html
+- Dataset: https://teajawoo-maker.github.io/hotel-stay-deals/guides/jan-2027-hotel-rate-benchmark.html
+- Detail-page check (2026-12-25): https://teajawoo-maker.github.io/hotel-stay-deals/guides/hidden-hotel-costs-january-2027.html
+  (CSV: guides/hidden-hotel-costs-january-2027.csv) — listing vs detail-page totals, check-in deposits,
+  local taxes and closures; no affiliate links.
 - Sitemap: https://teajawoo-maker.github.io/hotel-stay-deals/sitemap.xml
 
 ## Prices and links (as of 2026-12-16)
@@ -22,5 +26,7 @@ English hotel price guides published as static pages on GitHub Pages.
 ## Regenerating
 
 `work-ghpages/build_site.py` builds the HTML from `work-ghpages/osaka-prices.json`
-(Trip.com totals captured 2026-12-16). Re-run `python3 tools/validate_post.py --lang en` on each
+(Trip.com totals captured 2026-12-16). `work-ghpages/build_hidden_costs.py` builds
+the hidden-hotel-costs page and CSV from `work-ghpages/hidden_costs_data.py`
+(observations recorded 16–25 December 2026). Re-run `python3 tools/validate_post.py --lang en` on each
 generated page before publishing.
